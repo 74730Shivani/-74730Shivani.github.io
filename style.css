@@ -1,17 +1,24 @@
-/* ============================================
+ /* ============================================
    Design tokens
    ============================================ */
 :root{
-  --bg: #0A0E1A;
-  --surface: #10162A;
-  --surface-2: #161D35;
-  --border: #232C48;
-  --text: #E7ECF7;
-  --text-muted: #8D96AC;
-  --accent: #34D399;      /* verified green */
-  --accent-dim: #1F6B54;
-  --accent-2: #F2B84B;    /* warm amber, used sparingly */
-  --danger: #F2B84B;
+  --bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --surface-2: #EFEBE1;
+  --border: #E1DCCE;
+  --text: #1C2029;
+  --text-muted: #6B6F7A;
+  --accent: #0B7A54;      /* verified green, darkened for AA contrast on white */
+  --accent-dim: #B9E4D2;
+  --accent-2: #A9700A;    /* warm amber, used sparingly */
+  --danger: #A9700A;
+
+  /* the hero terminal panel stays dark regardless of theme, for contrast */
+  --term-bg: #0B1120;
+  --term-surface-2: #151D34;
+  --term-border: #232C48;
+  --term-muted: #8D96AC;
+  --term-accent: #34D399;
 
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
@@ -67,7 +74,7 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10,14,26,0.85);
+  background: rgba(247,245,239,0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -83,7 +90,7 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
 .brand-mark{
   font-family: var(--font-mono);
   background: var(--accent);
-  color: #06120D;
+  color: #F4FBF7;
   font-weight: 700;
   font-size: .85rem;
   width: 32px; height: 32px;
@@ -135,8 +142,8 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(600px 300px at 85% 10%, rgba(52,211,153,0.10), transparent 60%),
-    radial-gradient(500px 260px at 0% 90%, rgba(242,184,75,0.06), transparent 60%);
+    radial-gradient(600px 300px at 85% 10%, rgba(11,122,84,0.09), transparent 60%),
+    radial-gradient(500px 260px at 0% 90%, rgba(169,112,10,0.06), transparent 60%);
   pointer-events: none;
 }
 .hero-inner{
@@ -161,7 +168,7 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
 .dot{
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(52,211,153,0.15);
+  box-shadow: 0 0 0 4px rgba(11,122,84,0.15);
 }
 .hero-text h1{
   font-size: clamp(2.4rem, 5vw, 3.6rem);
@@ -185,8 +192,8 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   transition: transform .15s, background .15s, border-color .15s;
 }
 .btn:hover{ transform: translateY(-1px); }
-.btn-primary{ background: var(--accent); color: #06120D; font-weight: 600; }
-.btn-primary:hover{ background: #4ce3ad; }
+.btn-primary{ background: var(--accent); color: #F4FBF7; font-weight: 600; }
+.btn-primary:hover{ background: #0D8F63; }
 .btn-ghost{ border-color: var(--border); color: var(--text); }
 .btn-ghost:hover{ border-color: var(--accent); }
 
@@ -206,26 +213,26 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
 .cert-window{
   width: 100%;
   max-width: 420px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.35);
 }
 .cert-titlebar{
   display:flex;
   align-items:center;
   gap: 6px;
   padding: 10px 14px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  background: var(--term-surface-2);
+  border-bottom: 1px solid var(--term-border);
 }
 .cert-dot{ width: 9px; height: 9px; border-radius: 50%; background: #3a4363; }
 .cert-titlebar-label{
   margin-left: 10px;
   font-family: var(--font-mono);
   font-size: .75rem;
-  color: var(--text-muted);
+  color: var(--term-muted);
 }
 .cert-body{
   font-family: var(--font-mono);
@@ -235,12 +242,12 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   color: #A9E6CD;
   white-space: pre-wrap;
 }
-.cert-body .ok{ color: var(--accent); }
-.cert-body .dim{ color: var(--text-muted); }
+.cert-body .ok{ color: var(--term-accent); }
+.cert-body .dim{ color: var(--term-muted); }
 .caret{
   display:inline-block;
   width: 7px; height: 1em;
-  background: var(--accent);
+  background: var(--term-accent);
   vertical-align: text-bottom;
   animation: blink 1s step-end infinite;
 }
@@ -314,10 +321,10 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
    ============================================ */
 .profile-summary{
   border-top: 1px solid var(--border);
-  --paper-bg: #FBFAF8;
+  --paper-bg: #FFFFFF;
   --paper-text: #1C1F26;
   --paper-muted: #6B7280;
-  --paper-accent: #EF5D60;
+  --paper-accent: #D14548;
   --paper-track: #ECEEF2;
 }
 .profile-grid{
@@ -333,8 +340,9 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   color: var(--paper-text);
   border-radius: 10px;
   padding: 28px;
-  box-shadow: 0 24px 50px -24px rgba(0,0,0,0.55);
-  border-top: 3px dashed var(--border);
+  box-shadow: 0 16px 32px -20px rgba(28,32,41,0.18);
+  border: 1px solid var(--border);
+  border-top: 3px dashed #D8D3C3;
 }
 .paper-card h3{
   font-family: var(--font-mono);
@@ -428,7 +436,7 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
 .chip-accent{
   border-color: var(--accent-dim);
   color: var(--accent);
-  background: rgba(52,211,153,0.08);
+  background: rgba(11,122,84,0.08);
 }
 
 /* ============================================
@@ -469,7 +477,7 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   font-size: .72rem;
   color: var(--accent);
   border: 1px solid var(--accent-dim);
-  background: rgba(52,211,153,0.08);
+  background: rgba(11,122,84,0.08);
   padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -543,8 +551,8 @@ code{ font-family: var(--font-mono); background: var(--surface-2); padding: .1em
   margin-top: 18px;
   font-size: .78rem;
   color: var(--accent-2);
-  background: rgba(242,184,75,0.08);
-  border: 1px solid rgba(242,184,75,0.25);
+  background: rgba(169,112,10,0.08);
+  border: 1px solid rgba(169,112,10,0.25);
   padding: 10px 12px;
   border-radius: 8px;
 }

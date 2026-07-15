@@ -1,0 +1,2 @@
+ right-click index.html in the file explorer → Open with Live Server
+It opens in your browser at something like http://127.0.0.1:5500 and auto-refreshes
